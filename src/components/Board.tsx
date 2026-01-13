@@ -7,9 +7,9 @@ import { useState } from 'react';
 import { ColumnId } from '../types';
 
 const columns = [
-  { id: 'todo', title: 'To Do' },
+  { id: 'todo', title: 'Pending' },
   { id: 'inProgress', title: 'In Progress' },
-  { id: 'done', title: 'Done' }
+  { id: 'done', title: 'Completed' }
 ] as const;
 
 export default function Board() {
@@ -37,7 +37,7 @@ export default function Board() {
   return (
     <div className="flex-1 p-4 bg-gray-50 dark:bg-gray-800">
       <DndContext onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {columns.map(column => (
             <Column
               key={column.id}
